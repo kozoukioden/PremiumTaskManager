@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Görev Yöneticisi AI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container fade-in">
+    <h1>Görev Yöneticisi</h1>
+
+    <div class="glass-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <p style="color: var(--text-secondary);">Mevcut Görevler</p>
+            <a th:href="@{/showNewTaskForm}" class="btn btn-primary">+ Yeni Görev Ekle</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Başlık</th>
+                    <th>Açıklama</th>
+                    <th>Durum</th>
+                    <th>Tarih</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="task : ${listTasks}">
+                    <td th:text="${task.title}"></td>
+                    <td th:text="${task.description}"></td>
+                    <td>
+                        <span th:class="'status-badge status-' + ${#strings.toLowerCase(task.status)}"
+                              th:text="${task.status.displayName}"></span>
+                    </td>
+                    <td th:text="${#temporals.format(task.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+                    <td class="actions">
+                        <a th:if="${task.status.name() != 'COMPLETED'}"
+                           th:href="@{/completeTask/{id}(id=${task.id})}"
+                           class="btn btn-success">✓</a>
+                        
+                        <a th:href="@{/showFormForUpdate/{id}(id=${task.id})}" 
+                           class="btn" style="background: rgba(255,255,255,0.1); color: white;">✎</a>
+                           
+                        <a th:href="@{/deleteTask/{id}(id=${task.id})}" 
+                           class="btn btn-danger">✖</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(listTasks)}">
+                    <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                        Henüz hiç görev yok. Yeni bir tane ekleyerek başlayın!
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
